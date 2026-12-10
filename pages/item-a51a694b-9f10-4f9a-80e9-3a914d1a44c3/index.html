@@ -1,1 +1,52 @@
-<p></p>
+<h2>Alur siswa: dua jalur data + portofolio</h2>
+<p>Siswa melihat <strong>data dirinya sendiri saja</strong> — dua jalur menghasilkan
+<code>data/kelas-&lt;id&gt;.json</code> (skema <code>student-portfolio/v1</code>) yang dikonsumsi
+<code>&lt;student-timeline&gt;</code> di repo <code>hax-student-portfolio</code>.</p>
+
+<h3>Dua jalur</h3>
+<table>
+  <thead><tr><th>Jalur</th><th>Sumber</th><th>Kapan</th></tr></thead>
+  <tbody>
+    <tr><td>A. File dari guru (split)</td><td><code>split-by-student.mjs</code> di repo private guru</td><td>guru sudah menilai</td></tr>
+    <tr><td>B. Self-fetch</td><td><code>gc_student.py</code> — data sendiri dari Classroom</td><td>real-time, tanpa menunggu guru</td></tr>
+  </tbody>
+</table>
+
+<h3>gc_student.py — perilaku nyata terverifikasi</h3>
+<pre><code>$ python gc_student.py --my-courses
+HTTP 200
+536512391532 | DRAF Kelas XII IT
+499798658790 | DTS UIXB5
+
+$ python gc_student.py --all
+INFO: baca courseWork ditolak — token butuh scope coursework.me.readonly. Jalankan ulang classroom_oauth.py (re-consent).
+WRITTEN: .../kelas-536512391532.json | tugas: 0 | submissions: 0 | skor: -</code></pre>
+<p>Tanpa scope siswa, courseWork/submissions 403 — skrip menulis kerangka kosong dengan pesan panduan.
+Setelah re-consent, tugas, nilai, dan pekerjaan terisi penuh.</p>
+
+<h3>Syarat scope siswa (re-consent sekali)</h3>
+<ul>
+<li><code>classroom.coursework.me.readonly</code></li>
+<li><code>classroom.student-submissions.me.readonly</code></li>
+</ul>
+<p>Sudah ditambahkan di <code>SCOPES</code> <code>classroom_oauth.py</code> — jalankan ulang dan consent ulang di browser.</p>
+
+<h3>Skema student-portfolio/v1</h3>
+<ul>
+<li><code>meta</code>: schema, courseId, kelas, generated, meId (<code>stu-&lt;hmac&gt;</code>)</li>
+<li><code>kelas</code>: id + nama</li>
+<li><code>tugas[]</code>: id, title, due (null bila tanpa tenggat), workType, maxPoints</li>
+<li><code>submissions[]</code>: courseWorkId, state (0–3), late, assignedGrade (number atau null)</li>
+<li><code>ringkas</code>: skor rata-rata, kumpul "x/y", terlambat</li>
+</ul>
+
+<h3>Deploy portofolio</h3>
+<ol>
+<li>Fork/clone <code>hax-student-portfolio</code></li>
+<li>Isi <code>data/</code> (jalur A atau B)</li>
+<li><code>git add data/ &amp;&amp; git commit -m "update progres" &amp;&amp; git push</code> → Pages otomatis</li>
+</ol>
+
+<h3>Privasi</h3>
+<p>Repo publik: file <code>data/kelas-*.json</code> berisi nilai sendiri — jangan push jika tidak nyaman publik (atau pakai fork privat).
+Guru tidak pernah mengirim data siswa lain — split memisahkan per <code>stu-&lt;hmac&gt;</code>.</p>

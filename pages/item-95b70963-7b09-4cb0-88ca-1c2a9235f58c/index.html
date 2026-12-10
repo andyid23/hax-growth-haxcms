@@ -1,1 +1,41 @@
-<p></p>
+<h2>Alur guru: Classroom → penilaian → siswa</h2>
+<p>Alur kerja lengkap sisi guru — sinkron Google Classroom, payload anonim, distribusi per siswa.
+Semua eksekusi foreground; token/secret tidak pernah dicetak.</p>
+
+<h3>Empat repo, empat peran</h3>
+<table>
+  <thead><tr><th>Repo</th><th>Visibilitas</th><th>Peran</th></tr></thead>
+  <tbody>
+    <tr><td><code>hax-class-assessment</code></td><td><strong>private</strong> (tanpa Pages)</td><td>guru: payload SEMUA siswa per kelas + skrip</td></tr>
+    <tr><td><code>hax-student-portfolio</code></td><td>publik + Pages</td><td>siswa: data diri sendiri + <code>&lt;student-timeline&gt;</code></td></tr>
+    <tr><td><code>hax-growth-student-dashboard</code></td><td>publik + Pages</td><td>guru: panel <code>&lt;student-report&gt;</code></td></tr>
+    <tr><td><code>hax-growth-haxcms</code></td><td>publik + Pages</td><td>panduan + struktur hax.cloud</td></tr>
+  </tbody>
+</table>
+
+<h3>Pipeline guru</h3>
+<ol>
+<li><code>python scripts/gc_sync.py --list</code> — HTTP status + <code>id | name</code></li>
+<li><code>python scripts/gc_sync.py --course-id &lt;ID&gt;</code> — tarik students + courseWork + submissions → <code>payload.json</code> anonim (auto-refresh 401 sekali)</li>
+<li><code>node scripts/classroom-to-penilaian.mjs payload.json kelas-&lt;slug&gt;/penilaian.json</code> — ke skema <code>penilaian-siswa/v1</code></li>
+<li><code>node scripts/split-by-student.mjs kelas-&lt;slug&gt;/penilaian.json &lt;dir-repo-siswa&gt; stu-&lt;hmac&gt;</code> — satu file per siswa + <code>data/index.json</code></li>
+<li><code>config.json</code> (peta nama asli) <strong>di-gitignore — jangan pernah commit</strong></li>
+</ol>
+
+<h3>Menulis nilai balik — temuan teruji</h3>
+<ul>
+<li><code>gc_sync.py --course-id &lt;ID&gt; --set-grades &lt;file.json&gt;</code> — format <code>{"stu-&lt;hmac&gt;": {"&lt;workIdx&gt;": &lt;grade&gt;}}</code>; reverse lookup HMAC hanya di memori.</li>
+<li>PATCH ke tugas yang dibuat lewat UI Classroom → <strong>403 <code>@ProjectPermissionDenied</code></strong>: Google hanya mengizinkan project Developer Console yang <em>membuat</em> courseWork menulis nilai (scope tulis ter-grant — bukan itu penyebabnya).</li>
+<li>Solusi teruji: tugas dibuat lewat API — POST <code>/courseWork</code> butuh field <strong><code>workType</code></strong> (bukan <code>courseWorkType</code>; itu field studentSubmissions) → PATCH submission <strong>200</strong>, nilai tersimpan, round-trip valid; submission state NEW pun bisa langsung dinilai.</li>
+<li>Alternatif: admin domain EDU me-whitelist project di Admin Console.</li>
+</ul>
+
+<h3>Bukti nyata (kelas Tess 403591003383)</h3>
+<ul>
+<li>3 siswa, 3 tugas, 9 submission: nilai 90 &amp; 20 terekam, satu siswa belum kumpul (completionRate 0.0).</li>
+<li>Nilai 75 ditulis via API pada tugas baru — round-trip valid.</li>
+</ul>
+
+<h3>Privasi</h3>
+<p>Identitas hanya <code>stu-&lt;hmac&gt;</code> (HMAC-SHA256 deterministik — siswa keluar lalu masuk lagi menyatu kembali karena userId sama).
+Nama/email/userId asli tidak pernah tersimpan di payload maupun repo.</p>

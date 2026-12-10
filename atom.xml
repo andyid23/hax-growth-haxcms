@@ -120,4 +120,16 @@
       <![CDATA[ <p></p> ]]>
     </content>
   </entry>
+  <entry>
+    <title>Alur Siswa: Self-fetch dan Portofolio</title>
+    <id>item-a51a694b-9f10-4f9a-80e9-3a914d1a44c3</id>
+    <updated>2026-12-10T11:36:49.000Z</updated>
+    <published>2026-12-10T11:36:49.000Z</published>
+    <summary></summary>
+    <link href="https://localhost/hax-growth-haxcms/alur-siswa-self-fetch-portfolio"/>
+    
+    <content type="html">
+      <![CDATA[ <p></p> ]]>
+    </content>
+  </entry>
 </feed>
