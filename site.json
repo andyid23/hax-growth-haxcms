@@ -72,7 +72,22 @@
         "created": 1796882392,
         "updated": 1796882392
       }
+    },
+    {
+      "id": "item-3aaeddb8-b484-4ef0-9544-b688c4591371",
+      "indent": 0,
+      "location": "pages/item-3aaeddb8-b484-4ef0-9544-b688c4591371/index.html",
+      "slug": "brief-jalur-lanjutan",
+      "order": 0,
+      "parent": null,
+      "title": "Brief tugas (jalur lanjutan)",
+      "description": "",
+      "metadata": {
+        "created": 1796882504,
+        "updated": 1796882504,
+        "images": [],
+        "videos": []
+      }
     }
-  ],
-  "location": "/_sites/hax-growth-haxcms/index.html"
+  ]
 }

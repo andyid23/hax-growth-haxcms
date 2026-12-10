@@ -1,0 +1,25 @@
+<h2>Brief tugas — jalur lanjutan (situs HAXcms penuh)</h2>
+<p>Lanjutan dari jalur dasar <a href="https://github.com/andyid23/hax-growth-student-dashboard">hax-growth-student-dashboard</a>. Di jalur ini siswa tidak lagi menulis komponen terpisah, tetapi <strong>membangun situs HAXcms ini sendiri</strong>: meniru visual hax.cloud sebagai <em>theme</em>, mengisi halaman dari data growth, dan mengelola struktur situs.</p>
+
+<h3>Pekerjaan wajib</h3>
+<ol>
+  <li><strong>Theme custom</strong> — tiru visual hax.cloud (tipografi, token DDD, dark mode) sebagai theme HAXcms di <code>custom/</code>, terbaca di semua halaman. Acuan: skill <code>hax-theme-builder</code>.</li>
+  <li><strong>4 halaman data</strong> — dari <code>data/</code>: katalog elemen (elements.json), galeri tema (themes.json), peta repo (repos.json), dinding kontributor (contributors.json). Konten halaman memakai komponen HAX yang benar.</li>
+  <li><strong>1 halaman analisis</strong> — pilih satu dataset, tulis analisis tren (series.json) dengan minimal satu visual: bisa SVG statis, tabel <code>editable-table</code>, atau komponen sendiri.</li>
+  <li><strong>Panel penilaian</strong> — isi <code>data/penilaian/</code> mengikuti skema <code>penilaian-siswa/v1</code> (lihat data/README.md); rubrik memakai Bloom: Remember 5% … Create 20%.</li>
+</ol>
+
+<h3>Kaidah yang diukur</h3>
+<ul>
+  <li>Situs terbuka dari file portabel: <code>site.json</code> + <code>pages/</code> + <code>data/</code> — tidak boleh ada langkah build pribadi</li>
+  <li>Kontras minimal WCAG AA di light &amp; dark mode (polanya diperbaiki di jalur dasar — lihat commit <code>f1dca24</code>)</li>
+  <li>Struktur heading benar, semua visual punya teks alternatif + tabel data tersembunyi</li>
+  <li>Struktur outline dibebaskan, tetapi <strong>konten hax.cloud tidak boleh disalin</strong> (lisensi by-sa situs asal — boleh ditiru struktur &amp; tampilannya, tulis isi sendiri)</li>
+</ul>
+
+<h3>Pengumpulan &amp; penilaian</h3>
+<ul>
+  <li>Branch <code>tugas/&lt;nama&gt;</code> → pull request; PR berisi situs hasil kerja + ringkasan analisis + kritik diri (Evaluate)</li>
+  <li>Audit otomatis: <code>hax-a11y-audit</code>, <code>hax-udl-audit</code>, <code>hax-multimedia-principles-audit</code>; umpan balik berjenjang via <code>hax-feedback-design</code></li>
+  <li>Data penilaian guru masuk sebagai payload <code>penilaian-siswa/v1</code> — sama seperti jalur dasar</li>
+</ul>

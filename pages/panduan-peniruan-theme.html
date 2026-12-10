@@ -1,0 +1,22 @@
+<h2>Panduan meniru visual hax.cloud</h2>
+<p>Temuan riset yang jadi dasar panduan ini (halaman laporan lengkap ada di situs drupal-hax):</p>
+<ol>
+  <li><strong>hax.cloud adalah situs HAXcms penuh</strong> — halamannya memuat <code>haxcms-site-builder</code>, <code>HAXCMSLitElementTheme</code>, wc-autoload. Jadi yang ditiru adalah <em>theme</em> HAXcms, bukan kode chart terpisah.</li>
+  <li>Tidak ada implementasi chart di repo praw — <code>ecosystem/web/</code> hanya data JSON/MMD. Meniru visual = meniru <strong>kesetiaan tampilan</strong>: token warna DDD, tipografi, dark mode, dan tata halaman.</li>
+  <li><code>@haxtheweb/ddd</code> tidak tersedia di npm/CDN — token asli diekstraksi sendiri dari DevTools hax.cloud (Styles → cari <code>--ddd-</code>) dan dicatat sumbernya. Ini bagian tugas, bukan dibagikan jadi.</li>
+</ol>
+
+<h3>Langkah meniru</h3>
+<ol>
+  <li>Buka hax.cloud → DevTools → Styles → kumpulkan token <code>--ddd-*</code> yang dipakai (warna, spasi, tipografi)</li>
+  <li>Catat pasangan token: latar ↔ teks (di kedua mode, light &amp; dark) — <strong>hitung rasio kontrasnya</strong>, jangan perkiraan (kasus jalur dasar: putih-di-atas-putih lolos perhatian hingga diaudit)</li>
+  <li>Buat theme HAXcms di <code>custom/</code> memakai token itu; uji di semua halaman situs ini</li>
+  <li>Perbandingan visual: screenshot hax.cloud vs situsmu, lampirkan di PR</li>
+</ol>
+
+<h3>Batas meniru</h3>
+<ul>
+  <li>Boleh: struktur outline (site.json hax.cloud dipakai sebagai referensi hierarki saja), skema visual, pola navigasi</li>
+  <li>Tidak boleh: menyalin konten teks/gambar hax.cloud (lisensi by-sa konten asal — tulis isi sendiri dari data growth)</li>
+  <li>Wajib: atribusi HAXTheWeb/praw di README dan NOTICE jalur dasar — repo ini mewarisinya</li>
+</ul>
