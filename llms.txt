@@ -14,6 +14,7 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 ## Pages
 - [Welcome to hax-growth-haxcms](https://localhost/hax-growth-haxcms/pages/item-254ede87-2226-4c7f-9acb-482bd3737484/index.md)
 - [Brief tugas (jalur lanjutan)](https://localhost/hax-growth-haxcms/pages/item-3aaeddb8-b484-4ef0-9544-b688c4591371/index.md)
+- [Panduan peniruan theme](https://localhost/hax-growth-haxcms/pages/item-fc747436-7d8e-4584-a3bc-3cce2b0e36f4/index.md)
 
 ## Optional
 - [Search index](https://localhost/hax-growth-haxcms/lunrSearchIndex.json): Lunr corpus for quick full-text retrieval.

@@ -23,5 +23,12 @@
       <guid>https://localhost/hax-growth-haxcms/brief-jalur-lanjutan</guid>
       <pubDate>Thu, 10 Dec 2026 06:01:44 GMT</pubDate>
     </item>
+    <item>
+      <title>Panduan peniruan theme</title>
+      <link>https://localhost/hax-growth-haxcms/panduan-peniruan-theme</link>
+      <description>Panduan meniru visual hax.cloud Temuan riset yang jadi dasar panduan ini (halaman laporan lengkap ada di situs drupal-hax): hax.cloud adalah situs HAXcms penuh — halamannya memuat haxcms-site-builder , HAXCMSLitElementTheme , wc-autoload. Jadi yang ditiru adalah theme HAXcms, bukan kode chart terpisah. Tidak ada implementasi chart di repo praw — ecosystem/web/ hanya data JSON/MMD. Meniru visual = meniru kesetiaan tampilan : token warna DDD, tipografi, dark mode, dan tata halaman. @haxtheweb/d...</description>
+      <guid>https://localhost/hax-growth-haxcms/panduan-peniruan-theme</guid>
+      <pubDate>Thu, 10 Dec 2026 06:01:47 GMT</pubDate>
+    </item>
   </channel>
 </rss>
