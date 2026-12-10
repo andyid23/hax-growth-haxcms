@@ -33,16 +33,23 @@
     <item>
       <title>Alur Guru: Classroom ke Penilaian</title>
       <link>https://localhost/hax-growth-haxcms/alur-guru-classroom-penilaian</link>
-      <description></description>
+      <description>Alur guru: Classroom → penilaian → siswa Alur kerja lengkap sisi guru — sinkron Google Classroom, payload anonim, distribusi per siswa. Semua eksekusi foreground; token/secret tidak pernah dicetak. Empat repo, empat peran Repo Visibilitas Peran hax-class-assessment private (tanpa Pages) guru: payload SEMUA siswa per kelas + skrip hax-student-portfolio publik + Pages siswa: data diri sendiri + &amp;lt;student-timeline&amp;gt; hax-growth-student-dashboard publik + Pages guru: panel &amp;lt;student-report&amp;g...</description>
       <guid>https://localhost/hax-growth-haxcms/alur-guru-classroom-penilaian</guid>
       <pubDate>Thu, 10 Dec 2026 11:36:46 GMT</pubDate>
     </item>
     <item>
       <title>Alur Siswa: Self-fetch dan Portofolio</title>
       <link>https://localhost/hax-growth-haxcms/alur-siswa-self-fetch-portfolio</link>
-      <description></description>
+      <description>Alur siswa: dua jalur data + portofolio Siswa melihat data dirinya sendiri saja — dua jalur menghasilkan data/kelas-&amp;lt;id&amp;gt;.json (skema student-portfolio/v1 ) yang dikonsumsi &amp;lt;student-timeline&amp;gt; di repo hax-student-portfolio . Dua jalur Jalur Sumber Kapan A. File dari guru (split) split-by-student.mjs di repo private guru guru sudah menilai B. Self-fetch gc_student.py — data sendiri dari Classroom real-time, tanpa menunggu guru gc_student.py — perilaku nyata terverifikasi $ python gc_...</description>
       <guid>https://localhost/hax-growth-haxcms/alur-siswa-self-fetch-portfolio</guid>
       <pubDate>Thu, 10 Dec 2026 11:36:49 GMT</pubDate>
+    </item>
+    <item>
+      <title>Rekap Penilaian: kelas Tess</title>
+      <link>https://localhost/hax-growth-haxcms/rekap-penilaian-tess</link>
+      <description></description>
+      <guid>https://localhost/hax-growth-haxcms/rekap-penilaian-tess</guid>
+      <pubDate>Thu, 10 Dec 2026 12:27:56 GMT</pubDate>
     </item>
   </channel>
 </rss>

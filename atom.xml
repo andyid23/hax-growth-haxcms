@@ -25,6 +25,8 @@
 <ul>
   <li><a href="brief-jalur-lanjutan">Brief tugas (jalur lanjutan)</a> — pekerjaan wajib: theme custom, 4 halaman data, 1 halaman analisis, panel penilaian</li>
   <li><a href="panduan-peniruan-theme">Panduan peniruan theme</a> — cara mengekstraksi token DDD dari DevTools hax.cloud dan batas lisensinya</li>
+  <li><a href="alur-guru-classroom-penilaian">Alur guru: Classroom → penilaian → siswa</a> — pipeline gc_sync, adapter, split, tulis nilai balik</li>
+  <li><a href="alur-siswa-self-fetch-portfolio">Alur siswa: self-fetch + portofolio</a> — gc_student.py, dua jalur data, deploy Pages</li>
 </ul>
 
 <h3>Data &amp; penilaian</h3>
@@ -117,7 +119,48 @@
     <link href="https://localhost/hax-growth-haxcms/alur-guru-classroom-penilaian"/>
     
     <content type="html">
-      <![CDATA[ <p></p> ]]>
+      <![CDATA[ <h2>Alur guru: Classroom → penilaian → siswa</h2>
+<p>Alur kerja lengkap sisi guru — sinkron Google Classroom, payload anonim, distribusi per siswa.
+Semua eksekusi foreground; token/secret tidak pernah dicetak.</p>
+
+<h3>Empat repo, empat peran</h3>
+<table>
+  <thead><tr><th>Repo</th><th>Visibilitas</th><th>Peran</th></tr></thead>
+  <tbody>
+    <tr><td><code>hax-class-assessment</code></td><td><strong>private</strong> (tanpa Pages)</td><td>guru: payload SEMUA siswa per kelas + skrip</td></tr>
+    <tr><td><code>hax-student-portfolio</code></td><td>publik + Pages</td><td>siswa: data diri sendiri + <code>&lt;student-timeline&gt;</code></td></tr>
+    <tr><td><code>hax-growth-student-dashboard</code></td><td>publik + Pages</td><td>guru: panel <code>&lt;student-report&gt;</code></td></tr>
+    <tr><td><code>hax-growth-haxcms</code></td><td>publik + Pages</td><td>panduan + struktur hax.cloud</td></tr>
+  </tbody>
+</table>
+
+<h3>Pipeline guru</h3>
+<ol>
+<li><code>python scripts/gc_sync.py --list</code> — HTTP status + <code>id | name</code></li>
+<li><code>python scripts/gc_sync.py --course-id &lt;ID&gt;</code> — tarik students + courseWork + submissions → <code>payload.json</code> anonim (auto-refresh 401 sekali)</li>
+<li><code>node scripts/classroom-to-penilaian.mjs payload.json kelas-&lt;slug&gt;/penilaian.json</code> — ke skema <code>penilaian-siswa/v1</code></li>
+<li><code>node scripts/split-by-student.mjs kelas-&lt;slug&gt;/penilaian.json &lt;dir-repo-siswa&gt; stu-&lt;hmac&gt;</code> — satu file per siswa + <code>data/index.json</code></li>
+<li><code>config.json</code> (peta nama asli) <strong>di-gitignore — jangan pernah commit</strong></li>
+</ol>
+
+<h3>Menulis nilai balik — temuan teruji</h3>
+<ul>
+<li><code>gc_sync.py --course-id &lt;ID&gt; --set-grades &lt;file.json&gt;</code> — format <code>{"stu-&lt;hmac&gt;": {"&lt;workIdx&gt;": &lt;grade&gt;}}</code>; reverse lookup HMAC hanya di memori.</li>
+<li>PATCH ke tugas yang dibuat lewat UI Classroom → <strong>403 <code>@ProjectPermissionDenied</code></strong>: Google hanya mengizinkan project Developer Console yang <em>membuat</em> courseWork menulis nilai (scope tulis ter-grant — bukan itu penyebabnya).</li>
+<li>Solusi teruji: tugas dibuat lewat API — POST <code>/courseWork</code> butuh field <strong><code>workType</code></strong> (bukan <code>courseWorkType</code>; itu field studentSubmissions) → PATCH submission <strong>200</strong>, nilai tersimpan, round-trip valid; submission state NEW pun bisa langsung dinilai.</li>
+<li>Alternatif: admin domain EDU me-whitelist project di Admin Console.</li>
+</ul>
+
+<h3>Bukti nyata (kelas Tess 403591003383)</h3>
+<ul>
+<li>3 siswa, 3 tugas, 9 submission: nilai 90 &amp; 20 terekam, satu siswa belum kumpul (completionRate 0.0).</li>
+<li>Nilai 75 ditulis via API pada tugas baru — round-trip valid.</li>
+</ul>
+
+<h3>Privasi</h3>
+<p>Identitas hanya <code>stu-&lt;hmac&gt;</code> (HMAC-SHA256 deterministik — siswa keluar lalu masuk lagi menyatu kembali karena userId sama).
+Nama/email/userId asli tidak pernah tersimpan di payload maupun repo.</p>
+ ]]>
     </content>
   </entry>
   <entry>
@@ -127,6 +170,70 @@
     <published>2026-12-10T11:36:49.000Z</published>
     <summary></summary>
     <link href="https://localhost/hax-growth-haxcms/alur-siswa-self-fetch-portfolio"/>
+    
+    <content type="html">
+      <![CDATA[ <h2>Alur siswa: dua jalur data + portofolio</h2>
+<p>Siswa melihat <strong>data dirinya sendiri saja</strong> — dua jalur menghasilkan
+<code>data/kelas-&lt;id&gt;.json</code> (skema <code>student-portfolio/v1</code>) yang dikonsumsi
+<code>&lt;student-timeline&gt;</code> di repo <code>hax-student-portfolio</code>.</p>
+
+<h3>Dua jalur</h3>
+<table>
+  <thead><tr><th>Jalur</th><th>Sumber</th><th>Kapan</th></tr></thead>
+  <tbody>
+    <tr><td>A. File dari guru (split)</td><td><code>split-by-student.mjs</code> di repo private guru</td><td>guru sudah menilai</td></tr>
+    <tr><td>B. Self-fetch</td><td><code>gc_student.py</code> — data sendiri dari Classroom</td><td>real-time, tanpa menunggu guru</td></tr>
+  </tbody>
+</table>
+
+<h3>gc_student.py — perilaku nyata terverifikasi</h3>
+<pre><code>$ python gc_student.py --my-courses
+HTTP 200
+536512391532 | DRAF Kelas XII IT
+499798658790 | DTS UIXB5
+
+$ python gc_student.py --all
+INFO: baca courseWork ditolak — token butuh scope coursework.me.readonly. Jalankan ulang classroom_oauth.py (re-consent).
+WRITTEN: .../kelas-536512391532.json | tugas: 0 | submissions: 0 | skor: -</code></pre>
+<p>Tanpa scope siswa, courseWork/submissions 403 — skrip menulis kerangka kosong dengan pesan panduan.
+Setelah re-consent, tugas, nilai, dan pekerjaan terisi penuh.</p>
+
+<h3>Syarat scope siswa (re-consent sekali)</h3>
+<ul>
+<li><code>classroom.coursework.me.readonly</code></li>
+<li><code>classroom.student-submissions.me.readonly</code></li>
+</ul>
+<p>Sudah ditambahkan di <code>SCOPES</code> <code>classroom_oauth.py</code> — jalankan ulang dan consent ulang di browser.</p>
+
+<h3>Skema student-portfolio/v1</h3>
+<ul>
+<li><code>meta</code>: schema, courseId, kelas, generated, meId (<code>stu-&lt;hmac&gt;</code>)</li>
+<li><code>kelas</code>: id + nama</li>
+<li><code>tugas[]</code>: id, title, due (null bila tanpa tenggat), workType, maxPoints</li>
+<li><code>submissions[]</code>: courseWorkId, state (0–3), late, assignedGrade (number atau null)</li>
+<li><code>ringkas</code>: skor rata-rata, kumpul "x/y", terlambat</li>
+</ul>
+
+<h3>Deploy portofolio</h3>
+<ol>
+<li>Fork/clone <code>hax-student-portfolio</code></li>
+<li>Isi <code>data/</code> (jalur A atau B)</li>
+<li><code>git add data/ &amp;&amp; git commit -m "update progres" &amp;&amp; git push</code> → Pages otomatis</li>
+</ol>
+
+<h3>Privasi</h3>
+<p>Repo publik: file <code>data/kelas-*.json</code> berisi nilai sendiri — jangan push jika tidak nyaman publik (atau pakai fork privat).
+Guru tidak pernah mengirim data siswa lain — split memisahkan per <code>stu-&lt;hmac&gt;</code>.</p>
+ ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Rekap Penilaian: kelas Tess</title>
+    <id>item-643149ea-f616-4dde-b938-d4721215120d</id>
+    <updated>2026-12-10T12:27:56.000Z</updated>
+    <published>2026-12-10T12:27:56.000Z</published>
+    <summary></summary>
+    <link href="https://localhost/hax-growth-haxcms/rekap-penilaian-tess"/>
     
     <content type="html">
       <![CDATA[ <p></p> ]]>
