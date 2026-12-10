@@ -1,0 +1,17 @@
+{
+  "id": "item-fc747436-7d8e-4584-a3bc-3cce2b0e36f4",
+  "indent": 0,
+  "location": "pages/item-fc747436-7d8e-4584-a3bc-3cce2b0e36f4/index.json",
+  "slug": "panduan-peniruan-theme",
+  "order": 0,
+  "parent": null,
+  "title": "Panduan peniruan theme",
+  "description": "",
+  "metadata": {
+    "created": 1796882507,
+    "updated": 1796882507,
+    "images": [],
+    "videos": []
+  },
+  "content": "<h2>Panduan meniru visual hax.cloud</h2>\n<p>Temuan riset yang jadi dasar panduan ini (halaman laporan lengkap ada di situs drupal-hax):</p>\n<ol>\n  <li><strong>hax.cloud adalah situs HAXcms penuh</strong> — halamannya memuat <code>haxcms-site-builder</code>, <code>HAXCMSLitElementTheme</code>, wc-autoload. Jadi yang ditiru adalah <em>theme</em> HAXcms, bukan kode chart terpisah.</li>\n  <li>Tidak ada implementasi chart di repo praw — <code>ecosystem/web/</code> hanya data JSON/MMD. Meniru visual = meniru <strong>kesetiaan tampilan</strong>: token warna DDD, tipografi, dark mode, dan tata halaman.</li>\n  <li><code>@haxtheweb/ddd</code> tidak tersedia di npm/CDN — token asli diekstraksi sendiri dari DevTools hax.cloud (Styles → cari <code>--ddd-</code>) dan dicatat sumbernya. Ini bagian tugas, bukan dibagikan jadi.</li>\n</ol>\n\n<h3>Langkah meniru</h3>\n<ol>\n  <li>Buka hax.cloud → DevTools → Styles → kumpulkan token <code>--ddd-*</code> yang dipakai (warna, spasi, tipografi)</li>\n  <li>Catat pasangan token: latar ↔ teks (di kedua mode, light &amp; dark) — <strong>hitung rasio kontrasnya</strong>, jangan perkiraan (kasus jalur dasar: putih-di-atas-putih lolos perhatian hingga diaudit)</li>\n  <li>Buat theme HAXcms di <code>custom/</code> memakai token itu; uji di semua halaman situs ini</li>\n  <li>Perbandingan visual: screenshot hax.cloud vs situsmu, lampirkan di PR</li>\n</ol>\n\n<h3>Batas meniru</h3>\n<ul>\n  <li>Boleh: struktur outline (site.json hax.cloud dipakai sebagai referensi hierarki saja), skema visual, pola navigasi</li>\n  <li>Tidak boleh: menyalin konten teks/gambar hax.cloud (lisensi by-sa konten asal — tulis isi sendiri dari data growth)</li>\n  <li>Wajib: atribusi HAXTheWeb/praw di README dan NOTICE jalur dasar — repo ini mewarisinya</li>\n</ul>"
+}
