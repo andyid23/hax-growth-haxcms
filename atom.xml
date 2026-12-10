@@ -18,40 +18,25 @@
     <link href="https://localhost/hax-growth-haxcms/welcome"/>
     
     <content type="html">
-      <![CDATA[ <p>Welcome to your new HAX site! Click edit on the top bar to get started</p>
-<h2>What can I do?</h2>
-<p>We've got a ton of blocks that are easy to use and get a lot done with little effort, so much in fact we made a little video exploring some of them!</p>
-<p>Here's a list of just a few things to get started, or if your a pro, delete this content and have fun!</p>
-<grid-plate layout="1-1" responsive-size="xs" breakpoint-sm="900" breakpoint-md="1200" breakpoint-lg="1500" breakpoint-xl="1800" disable-responsive="">            
-    <ol slot="col-1">
-        <li>Edit this content by hitting "Edit page" above</li>
-        <li>Hit enter in a paragraph of text to add another one</li>
-        <li>Click "Merlin" to see a list of all the things you can do</li>
-        <li>Try to add a video, or edit this one</li>
-        <li>Insert a video</li>
-    </ol>
-    <video-player source="https://www.youtube.com/watch?v=zmext_0e4xQ" slot="col-2"></video-player>
-</grid-plate>
-<h2>This looks fun, let's go!</h2>
-<meme-maker image-url="https://e0.pxfuel.com/wallpapers/813/10/desktop-wallpaper-brain-galaxy-brain.jpg"
-top-text="You, while using HAX"
-bottom-text="...probably"
-></meme-maker>
-<h2>Get involved with HAX</h2>
-<p>
-    <rpg-character></rpg-character>
-    <rpg-character></rpg-character>
-    <rpg-character seed="btopro"></rpg-character>
-    <rpg-character seed="haxtheweb"></rpg-character>
-    <rpg-character></rpg-character>
-    <rpg-character></rpg-character>
-</p>
-<p>We hope you enjoy working with HAX as much as the team has enjoyed building it! If you want to join our community, hit "Merlin" and look for the Discord link among other ways to get involved!</p>
+      <![CDATA[ <h2>Situs tugas jalur lanjutan — meniru hax.cloud sebagai situs HAXcms penuh</h2>
+<p>Situs ini adalah <strong>staging awal</strong> jalur lanjutan tugas siswa: siswa tidak lagi menulis komponen terpisah (itu <a href="https://github.com/andyid23/hax-growth-student-dashboard">jalur dasar, repo vanilla</a>), melainkan <strong>membangun situs HAXcms ini sendiri</strong> — meniru visual <a href="https://www.hax.cloud/">hax.cloud</a> sebagai theme, mengisi halaman dari data growth ekosistem HAX, dan mengelola struktur situs lewat <code>site.json</code>.</p>
+
+<h3>Halaman penting</h3>
 <ul>
-    <li><a href="https://haxtheweb.org/" target="_blank">Read our HAX Teaching excellence resources</a></li>
-    <li><a href="https://discord.gg/EKYJAjqGhf" target="_blank">Join the HAX community</a></li>
-    <li><a href="https://github.com/elmsln/issues/issues/new?assignees=&labels=POP&template=issue-report.md&title=User%20report%20from%20HAX%20welcome%20page" target="_blank">Post an issue in our issue queue</a></li>
-</ul> ]]>
+  <li><a href="brief-jalur-lanjutan">Brief tugas (jalur lanjutan)</a> — pekerjaan wajib: theme custom, 4 halaman data, 1 halaman analisis, panel penilaian</li>
+  <li><a href="panduan-peniruan-theme">Panduan peniruan theme</a> — cara mengekstraksi token DDD dari DevTools hax.cloud dan batas lisensinya</li>
+</ul>
+
+<h3>Data &amp; penilaian</h3>
+<p>Folder <code>data/</code> memuat snapshot statis growth dari <a href="https://github.com/haxtheweb/praw">haxtheweb/praw</a> (series, payload, elements, themes, repos, contributors) plus <code>penilaian/</code> — skema <code>penilaian-siswa/v1</code> yang selaras dengan jurnal penilaian per siswa: <code>nis, nama, tugas, tanggal, level mahir|cukup|perlu-bimbingan, skor 0-100, catatan, bukti, remidi</code>. Panel guru versi jadi ada di jalur dasar; di jalur ini penilaian guru masuk sebagai payload yang sama.</p>
+
+<h3>Kaidah yang diukur</h3>
+<ol>
+  <li>Situs tetap terbuka dari file portabel — <code>site.json</code> + <code>pages/</code> + <code>data/</code>, tanpa build pribadi</li>
+  <li>Kontras minimal WCAG AA di light &amp; dark mode (kasus nyata: putih-di-atas-putih di jalur dasar lolos perhatian sampai diaudit)</li>
+  <li>Struktur outline boleh meniru, <strong>konten hax.cloud tidak boleh disalin</strong> (lisensi by-sa situs asal)</li>
+</ol>
+<p>Data &amp; konvensi desain bersumber dari HAXTheWeb — Apache-2.0, atributi di repo dasar (LICENSE/NOTICE).</p> ]]>
     </content>
   </entry>
   <entry>
@@ -121,6 +106,18 @@ bottom-text="...probably"
   <li>Tidak boleh: menyalin konten teks/gambar hax.cloud (lisensi by-sa konten asal — tulis isi sendiri dari data growth)</li>
   <li>Wajib: atribusi HAXTheWeb/praw di README dan NOTICE jalur dasar — repo ini mewarisinya</li>
 </ul> ]]>
+    </content>
+  </entry>
+  <entry>
+    <title>Alur Guru: Classroom ke Penilaian</title>
+    <id>item-95b70963-7b09-4cb0-88ca-1c2a9235f58c</id>
+    <updated>2026-12-10T11:36:46.000Z</updated>
+    <published>2026-12-10T11:36:46.000Z</published>
+    <summary></summary>
+    <link href="https://localhost/hax-growth-haxcms/alur-guru-classroom-penilaian"/>
+    
+    <content type="html">
+      <![CDATA[ <p></p> ]]>
     </content>
   </entry>
 </feed>

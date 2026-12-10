@@ -12,7 +12,7 @@
     <item>
       <title>Welcome to hax-growth-haxcms</title>
       <link>https://localhost/hax-growth-haxcms/welcome</link>
-      <description>Welcome to your new HAX site! Click edit on the top bar to get started What can I do? We&apos;ve got a ton of blocks that are easy to use and get a lot done with little effort, so much in fact we made a little video exploring some of them! Here&apos;s a list of just a few things to get started, or if your a pro, delete this content and have fun! Edit this content by hitting &quot;Edit page&quot; above Hit enter in a paragraph of text to add another one Click &quot;Merlin&quot; to see a list of all the things you can do Tr...</description>
+      <description>Situs tugas jalur lanjutan — meniru hax.cloud sebagai situs HAXcms penuh Situs ini adalah staging awal jalur lanjutan tugas siswa: siswa tidak lagi menulis komponen terpisah (itu jalur dasar, repo vanilla ), melainkan membangun situs HAXcms ini sendiri — meniru visual hax.cloud sebagai theme, mengisi halaman dari data growth ekosistem HAX, dan mengelola struktur situs lewat site.json . Halaman penting Brief tugas (jalur lanjutan) — pekerjaan wajib: theme custom, 4 halaman data, 1 halaman anal...</description>
       <guid>https://localhost/hax-growth-haxcms/welcome</guid>
       <pubDate>Thu, 10 Dec 2026 05:59:52 GMT</pubDate>
     </item>
@@ -29,6 +29,13 @@
       <description>Panduan meniru visual hax.cloud Temuan riset yang jadi dasar panduan ini (halaman laporan lengkap ada di situs drupal-hax): hax.cloud adalah situs HAXcms penuh — halamannya memuat haxcms-site-builder , HAXCMSLitElementTheme , wc-autoload. Jadi yang ditiru adalah theme HAXcms, bukan kode chart terpisah. Tidak ada implementasi chart di repo praw — ecosystem/web/ hanya data JSON/MMD. Meniru visual = meniru kesetiaan tampilan : token warna DDD, tipografi, dark mode, dan tata halaman. @haxtheweb/d...</description>
       <guid>https://localhost/hax-growth-haxcms/panduan-peniruan-theme</guid>
       <pubDate>Thu, 10 Dec 2026 06:01:47 GMT</pubDate>
+    </item>
+    <item>
+      <title>Alur Guru: Classroom ke Penilaian</title>
+      <link>https://localhost/hax-growth-haxcms/alur-guru-classroom-penilaian</link>
+      <description></description>
+      <guid>https://localhost/hax-growth-haxcms/alur-guru-classroom-penilaian</guid>
+      <pubDate>Thu, 10 Dec 2026 11:36:46 GMT</pubDate>
     </item>
   </channel>
 </rss>
